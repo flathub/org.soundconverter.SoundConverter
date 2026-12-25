@@ -18,27 +18,8 @@ finish-args:
   - --filesystem=/media
   - --filesystem=/run/media
 modules:
-  - shared-modules/intltool/intltool-0.51.json
-  - name: distutils-extra
-    buildsystem: simple
-    build-commands:
-      - pip3 install --no-build-isolation --no-deps --verbose --prefix=${FLATPAK_DEST}
-        .
-    cleanup:
-      - /lib
-    sources:
-      - type: git
-        url: https://salsa.debian.org/python-team/packages/python-distutils-extra.git
-        tag: debian/3.5
-        commit: b410a1b741d4eaf82053e1c351768055a116587a
-        x-checker-data:
-          type: git
-          tag-pattern: ^debian/([\d\.]+)$
   - name: soundconverter
-    buildsystem: simple
-    build-commands:
-      - pip3 install --no-build-isolation --no-deps --verbose --prefix=${FLATPAK_DEST}
-        .
+    buildsystem: meson
     sources:
       - type: git
         url: https://github.com/kassoulet/soundconverter.git
